@@ -1,0 +1,53 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/subscriptions-dev;MODE=PostgreSQL;AUTO_SERVER=TRUE
+    username: sa
+    password:
+
+app:
+  plans:
+    - code: free
+      name: Free
+      description: Safe baseline plan for development checks
+      price: "0.00"
+      period: / month
+      features:
+        - Local flow verification
+        - Basic customer records
+        - Email support
+      highlighted: false
+    - code: starter
+      name: Starter
+      description: Small recurring amount for development testing
+      price: "2.00"
+      period: / month
+      features:
+        - Real YooKassa checkout
+        - Webhook verification
+        - Local persistence
+      highlighted: false
+    - code: pro
+      name: Pro
+      description: Main development plan for recurring payment validation
+      price: "5.00"
+      period: / month
+      features:
+        - Saved payment method
+        - Subscription tracking
+        - Customer history
+      highlighted: true
+    - code: enterprise
+      name: Enterprise
+      description: Higher amount plan for edge-case validation in development
+      price: "10.00"
+      period: / month
+      features:
+        - Full checkout flow
+        - Webhook event log
+        - Real card test readiness
+      highlighted: false
+  yookassa:
+    enabled: ${YOOKASSA_ENABLED:false}
+    mock-mode: ${YOOKASSA_MOCK_MODE:true}
+    shop-id: ${YOOKASSA_SHOP_ID:}
+    secret-key: ${YOOKASSA_SECRET_KEY:}

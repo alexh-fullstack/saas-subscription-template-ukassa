@@ -1,0 +1,59 @@
+spring:
+  datasource:
+    # Template note:
+    # "prod" is still a local demo profile. It intentionally stays easy to run without real infra.
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/subscriptions-prod-template;MODE=PostgreSQL;AUTO_SERVER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+
+app:
+  plans:
+    - code: free
+      name: Free
+      description: Placeholder free tier for template walkthroughs
+      price: "0.00"
+      period: / month
+      features:
+        - Demo-only access
+        - Local config preview
+        - UI validation
+      highlighted: false
+    - code: starter
+      name: Starter
+      description: Placeholder starter plan for test checkout runs
+      price: "490.00"
+      period: / month
+      features:
+        - Test payment amount
+        - Local callback checks
+        - Non-production data
+      highlighted: false
+    - code: pro
+      name: Pro
+      description: Main demo plan for template screenshots and test purchases
+      price: "1490.00"
+      period: / month
+      features:
+        - Recommended demo path
+        - Saved payment method checks
+        - Webhook verification
+      highlighted: true
+    - code: enterprise
+      name: Enterprise
+      description: Placeholder enterprise copy for layout completeness
+      price: "3490.00"
+      period: / month
+      features:
+        - High-price test scenario
+        - Manual QA walkthrough
+        - Demo catalog parity
+      highlighted: false
+  yookassa:
+    # Template note:
+    # real production hardening is out of scope. Keep explicit env placeholders and treat this
+    # profile as a dev-like sandbox for YooKassa test mode.
+    enabled: ${YOOKASSA_ENABLED:false}
+    mock-mode: ${YOOKASSA_MOCK_MODE:false}
+    shop-id: ${YOOKASSA_SHOP_ID:}
+    secret-key: ${YOOKASSA_SECRET_KEY:}
+    return-url: ${YOOKASSA_RETURN_URL:http://127.0.0.1:5173}

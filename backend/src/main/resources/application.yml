@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: saas-subscription-template-ukassa
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  brand:
+    product-name: NovaFlow
+    product-tagline: Modern SaaS subscriptions for creators and small teams
+    support-email: support@novaflow.local
+  yookassa:
+    enabled: false
+    mock-mode: true
+    return-url: http://localhost:5173/checkout/success
+    webhook-secret: ${YOOKASSA_WEBHOOK_SECRET:}
