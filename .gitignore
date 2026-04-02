@@ -1,0 +1,10 @@
+.idea/
+.tools/
+data/
+target/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.env
+*.log
